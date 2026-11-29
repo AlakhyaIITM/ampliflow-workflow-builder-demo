@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101828" />
+    <meta name="description" content="An independent interactive concept for a LinkedIn outreach workflow builder." />
+    <title>Outbound workflow | Ampliflow concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Ampliflow home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-name">ampliflow</span>
+        </a>
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">A</span>
+          <span class="workspace-copy"><strong>Acme workspace</strong><small>Founder plan</small></span>
+          <span class="chevron">⌄</span>
+        </div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list">
+          <a class="nav-item" href="#dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+          <a class="nav-item" href="#leads"><span class="nav-icon">▤</span><span>Leads</span><span class="nav-count">128</span></a>
+          <a class="nav-item" href="#inbox"><span class="nav-icon">✉</span><span>Inbox</span><span class="nav-dot"></span></a>
+          <a class="nav-item" href="#automation"><span class="nav-icon">⌁</span><span>Automation</span></a>
+          <a class="nav-item selected" href="#workflows" aria-current="page"><span class="nav-icon">◇</span><span>Workflows</span></a>
+          <a class="nav-item" href="#sequences"><span class="nav-icon">☷</span><span>Sequences</span></a>
+          <a class="nav-item" href="#analytics"><span class="nav-icon">▥</span><span>Analytics</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="safety-card"><div class="safety-top"><span class="shield">✓</span><span>Account safety</span><span class="healthy-dot"></span></div><strong>Healthy</strong><small>All limits are in range</small><div class="safety-meter"><span></span></div></div>
+          <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+          <div class="profile-row"><span class="profile-avatar">AS</span><span class="workspace-copy"><strong>Alakhya Sarkar</strong><small>Personal account</small></span><span class="more">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workflows</span><span class="crumb-sep">/</span><strong>Outbound workflow</strong></div>
+          <div class="topbar-right"><span class="help-link">⌕ <span>Search</span><kbd>⌘ K</kbd></span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="top-avatar">AS</span></div>
+        </header>
+
+        <section class="page-content">
+          <div class="concept-note"><span class="sparkle">✦</span> Independent UI concept inspired by Ampliflow’s public site</div>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">AUTOMATION <span>/</span> WORKFLOWS</div>
+              <div class="title-line"><h1>Outbound workflow</h1><span class="live-pill"><i></i> Live</span></div>
+              <p class="page-subtitle">A thoughtful first touch, sent at the right time.</p>
+            </div>
+            <div class="heading-actions">
+              <span class="save-status" id="saveStatus"><i></i> All changes saved</span>
+              <button class="button button-secondary" id="previewButton"><span>◉</span> Preview</button>
+              <button class="button button-primary" id="launchButton"><span>▶</span> <span id="launchLabel">Launch workflow</span></button>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric"><span class="metric-icon teal">↗</span><span><small>Enrolled leads</small><strong>248</strong></span><em>+18 this week</em></div>
+            <div class="metric"><span class="metric-icon violet">◎</span><span><small>Reply rate</small><strong>23.4%</strong></span><em class="positive">+3.2%</em></div>
+            <div class="metric"><span class="metric-icon amber">◷</span><span><small>Next action</small><strong>In 2 days</strong></span><em>16 leads waiting</em></div>
+            <div class="metric safety-metric"><span class="metric-icon green">✓</span><span><small>Safety status</small><strong>Healthy</strong></span><em>Within daily limits</em></div>
+          </div>
+
+          <div class="builder-toolbar">
+            <div class="toolbar-left"><span class="canvas-label">WORKFLOW CANVAS</span><span class="autosave-label"><span></span> Draft saved just now</span></div>
+            <div class="toolbar-right"><button class="text-button" id="undoButton" title="Undo last added step">↶ <span>Undo</span></button><span class="toolbar-divider"></span><button class="text-button" id="zoomOut" aria-label="Zoom out">−</button><span class="zoom-value" id="zoomValue">100%</span><button class="text-button" id="zoomIn" aria-label="Zoom in">+</button><button class="button button-add" id="addStepButton"><span>＋</span> Add step <span class="down-caret">⌄</span></button></div>
+          </div>
+
+          <div class="builder-layout">
+            <section class="canvas-panel" aria-label="Workflow steps">
+              <div class="canvas-scroll" id="canvasScroll">
+                <div class="flow-column" id="flowColumn">
+                  <div class="trigger-node"><span class="trigger-icon">⚡</span><span><small>START WHEN</small><strong>A new lead is added</strong></span><span class="trigger-tag">TRIGGER</span></div>
+                  <div class="flow-connector"><span></span></div>
+                  <div id="stepsList" class="steps-list"></div>
+                  <button class="canvas-add" id="canvasAdd"><span>＋</span> Add the next step</button>
+                  <div class="end-node"><span class="end-icon">✓</span> Workflow complete</div>
+                </div>
+                <div class="canvas-controls"><button id="fitButton" title="Fit to screen">⌗</button><button title="Canvas help">?</button></div>
+              </div>
+              <div class="canvas-footer"><span><i class="legend-dot"></i> Active path</span><span><i class="legend-line"></i> <b id="stepCount">5 steps</b></span><span class="footer-tip">Tip: select a step to edit it</span></div>
+            </section>
+
+            <aside class="inspector" aria-label="Selected step settings">
+              <div class="inspector-header"><div><span class="inspector-kicker">STEP SETTINGS</span><h2 id="inspectorTitle">Connection request</h2></div><button class="icon-button light-icon" id="deleteStepButton" aria-label="Delete selected step" title="Delete step">⌫</button></div>
+              <div class="inspector-type"><span class="type-symbol" id="inspectorSymbol">↗</span><span><strong id="inspectorType">Connect</strong><small id="inspectorDescription">Start a conversation with a new lead.</small></span><span class="more">···</span></div>
+              <label class="field-label" for="stepName">Step name</label>
+              <input class="text-input" id="stepName" value="Connection request" maxlength="50" />
+              <div id="messageField" class="field-group"><div class="label-row"><label class="field-label" for="messageText">Message</label><button class="text-link" id="personalizeButton">＋ Personalize</button></div><textarea class="message-input" id="messageText" rows="5">Hi {{first_name}}, I came across your work at {{company_name}} and thought we might have a few things in common. Open to connecting?</textarea><div class="input-meta"><span><span class="merge-tag">{ }</span> 2 variables</span><span id="charCount">132 / 300</span></div></div>
+              <div id="delayField" class="field-group hidden"><label class="field-label" for="delayInput">Wait for</label><div class="delay-control"><input type="number" id="delayInput" min="1" max="30" value="2"/><select id="delayUnit" aria-label="Delay unit"><option>days</option><option>hours</option></select></div><p class="field-hint">A little space helps your outreach feel natural.</p></div>
+              <div id="basicFieldNote" class="field-note hidden"></div>
+              <div class="inspector-divider"></div>
+              <div class="safety-inline"><span class="safety-inline-icon">♧</span><span><strong>Safety guardrails are on</strong><small>This step follows your account limits.</small></span><span class="healthy-dot"></span></div>
+              <div class="inspector-actions"><button class="button button-secondary full-width" id="saveStepButton">Save step</button><span class="autosave-footnote">Changes are saved to this demo only.</span></div>
+            </aside>
+          </div>
+          <footer class="page-footer"><span>Made as an independent frontend concept</span><span>Preview data only <i>·</i> No LinkedIn account is connected</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <div class="menu-backdrop hidden" id="menuBackdrop"></div>
+    <div class="step-menu hidden" id="stepMenu" role="menu" aria-label="Add workflow step">
+      <div class="menu-heading">Choose a step</div>
+      <button role="menuitem" data-type="visit"><span class="menu-icon blue">◉</span><span><strong>Visit profile</strong><small>Warm up with a profile visit</small></span></button>
+      <button role="menuitem" data-type="connect"><span class="menu-icon teal">↗</span><span><strong>Send connection request</strong><small>Invite a lead to connect</small></span></button>
+      <button role="menuitem" data-type="wait"><span class="menu-icon amber">◷</span><span><strong>Wait</strong><small>Choose a delay between actions</small></span></button>
+      <button role="menuitem" data-type="condition"><span class="menu-icon violet">◇</span><span><strong>If / else condition</strong><small>Branch based on lead activity</small></span></button>
+      <button role="menuitem" data-type="message"><span class="menu-icon green">✉</span><span><strong>Send a message</strong><small>Write a personal follow-up</small></span></button>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+      <section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="modal-header"><div><span class="inspector-kicker">SEQUENCE PREVIEW</span><h2 id="previewTitle">Here’s how it will run</h2><p>Review the steps before this workflow reaches a lead.</p></div><button class="icon-button light-icon" id="closeModal" aria-label="Close preview">×</button></div>
+        <div class="preview-list" id="previewList"></div>
+        <div class="modal-footer"><span><span class="healthy-dot"></span> Account safety checks apply</span><button class="button button-primary" id="previewDone">Looks good</button></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

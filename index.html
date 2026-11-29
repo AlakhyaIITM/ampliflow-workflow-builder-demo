@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101828" />
+    <meta name="theme-color" content="#222d28" />
     <meta name="description" content="An independent interactive concept for a LinkedIn outreach workflow builder." />
     <title>Outbound workflow | Ampliflow concept</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,7 +70,7 @@
 
           <div class="builder-toolbar">
             <div class="toolbar-left"><span class="canvas-label">WORKFLOW CANVAS</span><span class="autosave-label"><span></span> Draft saved just now</span></div>
-            <div class="toolbar-right"><button class="text-button" id="undoButton" title="Undo last added step">↶ <span>Undo</span></button><span class="toolbar-divider"></span><button class="text-button" id="zoomOut" aria-label="Zoom out">−</button><span class="zoom-value" id="zoomValue">100%</span><button class="text-button" id="zoomIn" aria-label="Zoom in">+</button><button class="button button-add" id="addStepButton"><span>＋</span> Add step <span class="down-caret">⌄</span></button></div>
+            <div class="toolbar-right"><button class="text-button" id="undoButton" title="Undo last added step">↶ <span>Undo</span></button><span class="toolbar-divider"></span><button class="text-button zoom-control" id="zoomOut" aria-label="Zoom out">−</button><span class="zoom-value" id="zoomValue">100%</span><button class="text-button zoom-control" id="zoomIn" aria-label="Zoom in">+</button><button class="button button-add" id="addStepButton"><span>＋</span> Add step <span class="down-caret">⌄</span></button></div>
           </div>
 
           <div class="builder-layout">
@@ -80,12 +80,10 @@
                   <div class="trigger-node"><span class="trigger-icon">⚡</span><span><small>START WHEN</small><strong>A new lead is added</strong></span><span class="trigger-tag">TRIGGER</span></div>
                   <div class="flow-connector"><span></span></div>
                   <div id="stepsList" class="steps-list"></div>
-                  <button class="canvas-add" id="canvasAdd"><span>＋</span> Add the next step</button>
-                  <div class="end-node"><span class="end-icon">✓</span> Workflow complete</div>
                 </div>
-                <div class="canvas-controls"><button id="fitButton" title="Fit to screen">⌗</button><button title="Canvas help">?</button></div>
+                <div class="canvas-controls"><button id="fitButton" aria-label="Reset canvas view" title="Reset canvas view">⌗</button><span class="canvas-pan-hint">Space + drag to pan</span></div>
               </div>
-              <div class="canvas-footer"><span><i class="legend-dot"></i> Active path</span><span><i class="legend-line"></i> <b id="stepCount">5 steps</b></span><span class="footer-tip">Tip: select a step to edit it</span></div>
+              <div class="canvas-footer"><span><i class="legend-dot"></i> Decision paths</span><span><i class="legend-line"></i> <b id="stepCount">6 steps · 2 paths</b></span><span class="footer-tip">Select any node to edit it</span></div>
             </section>
 
             <aside class="inspector" aria-label="Selected step settings">
@@ -127,3 +125,4 @@
     <script src="app.js"></script>
   </body>
 </html>
+

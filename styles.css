@@ -293,3 +293,58 @@ h1 { margin: 0; color: #182436; font: 700 25px/1.25 Manrope, sans-serif; letter-
   .footer-tip { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Warm paper, charcoal, and muted sage treatment */
+:root {
+  --ink: #27312d;
+  --muted: #788078;
+  --line: #e5e5de;
+  --paper: #fffefa;
+  --wash: #f5f5f0;
+  --navy: #222d28;
+  --teal: #6b8172;
+  --teal-dark: #526a5c;
+  --mint: #edf1eb;
+  --violet: #77776e;
+  --amber: #ad8956;
+  --shadow: 0 8px 24px rgba(35, 45, 39, .055);
+}
+
+body { background: var(--wash); }
+.sidebar { color: #d5dcd5; }
+.brand-mark i { background: #91a494; }
+.workspace-switcher { border-color: #38423c; background: #293630; }
+.workspace-avatar { background: #edf1e9; color: #4f6757; }
+.nav-item:hover { background: #2b3831; }
+.nav-item.selected { background: #35443b; color: #d6dfd2; }
+.nav-dot, .healthy-dot, .safety-meter span, .live-pill i, .save-status i, .autosave-label span, .legend-dot { background-color: #879b88; }
+.safety-card { border-color: #3b4840; background: #293630; }
+.shield { color: #a7b9a4; border-color: #5c7562; }
+.button-primary { background: #536c5d; box-shadow: none; }
+.button-primary:hover { background: #435a4d; box-shadow: none; }
+.live-pill { background: #edf1eb; color: #536b59; }
+.metric-icon.teal, .step-icon.connect, .menu-icon.teal, .type-symbol { color: #587260; background: #edf2ec; }
+.metric-icon.violet, .step-icon.condition, .menu-icon.violet { color: #73756d; background: #f0f0eb; }
+.metric-icon.amber, .step-icon.wait, .menu-icon.amber { color: #92764e; background: #f5f0e7; }
+.metric-icon.green, .step-icon.message, .menu-icon.green { color: #63806a; background: #edf2eb; }
+.step-icon.visit, .menu-icon.blue { color: #667d87; background: #eef2f2; }
+.step-card.selected { border-color: #819683; box-shadow: 0 0 0 1px rgba(104, 128, 110, .16); }
+.step-card:hover { border-color: #b8c5b7; box-shadow: 0 2px 7px rgba(44, 59, 48, .06); }
+.condition-card { border-color: #e3e2d9; }
+.condition-card:hover { border-color: #c7cbbb; box-shadow: 0 2px 7px rgba(44, 59, 48, .05); }
+.condition-card.selected { border-color: #819683; box-shadow: 0 0 0 1px rgba(104, 128, 110, .16); }
+.condition-head strong { color: #3e4941; }
+.condition-head small { color: #85877d; }
+.branch.yes { color: #536b59; background: #eff3ed; border-color: #e0e7dc; }
+.branch.no { color: #77766e; background: #f5f3ee; border-color: #e8e5de; }
+.canvas-scroll { background-color: #fafaf7; background-image: none; }
+.canvas-panel, .inspector { box-shadow: 0 1px 5px rgba(35, 45, 39, .04); }
+.text-input:focus, .message-input:focus, .delay-control:focus-within { border-color: #829785; box-shadow: 0 0 0 2px rgba(130, 151, 133, .12); }
+.button-add:hover { border-color: #bdc9bb; color: #526a5c; }
+.button-add > span:first-child, .text-link, .merge-tag { color: #617965; }
+.connector-add:hover { color: #526a5c; border-color: #b8c5b7; }
+.canvas-add { border-color: #c8d1c5; background: #f4f6f1; color: #586f5d; }
+.canvas-add:hover { border-color: #afbea9; background: #edf1e9; }
+.canvas-controls button:hover { color: #526a5c; background: #f1f4ef; }
+.safety-inline-icon { color: #617a64; background: #edf2eb; }
+

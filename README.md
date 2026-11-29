@@ -1,28 +1,42 @@
-# Ampliflow workflow builder concept
+# Ampliflow Workflow Builder Concept
 
-An independent, front-end-only concept for Ampliflow's outbound workflow builder, inspired by the product UI shown on [ampliflow.in](https://ampliflow.in/). It is not affiliated with Ampliflow and does not connect to LinkedIn or any live Ampliflow service.
+An independent frontend concept for an outbound workflow builder, inspired by the product UI on [ampliflow.in](https://ampliflow.in/).
 
-## Try it
+**[Open the live demo](https://alakhyaiitm.github.io/ampliflow-workflow-builder-demo/)**
 
-Open `index.html` in a browser. No install or build step is required.
+This concept is independent and is not affiliated with Ampliflow. It does not connect to LinkedIn or to any live Ampliflow service.
+
+## Screenshots
+
+![Workflow builder screenshot 1](screenshots/1.png)
+
+![Workflow builder screenshot 2](screenshots/2.png)
 
 ## What you can do
 
-- Select a workflow step and edit its name, message, or delay.
-- Add a profile visit, connection request, wait, condition, or message step.
-- Preview the sequence before launch.
-- Zoom the canvas, undo the most recently added step, and remove a selected step.
-- Resize to a narrow screen to see the inspector move below the canvas.
+- Explore a workflow with a start trigger, action steps, and a decision node.
+- Follow the decision into separate **Yes** and **Not yet** paths.
+- Select a node to edit its settings in the side panel.
+- Add profile visits, connection requests, waits, conditions, and messages.
+- Preview the sequence, undo the most recently added step, or remove a selected step.
+- Zoom the canvas or hold **Space** and drag to pan.
 
-The sample metrics, account, leads, and messages are fictional. Saving changes only updates the current page session. The Launch button is intentionally a safe demo action and does not send anything.
+## Run it locally
 
-## Design intent
+Open `index.html` in a modern browser. No installation or build step is required.
 
-Keep the whole sequence visible while editing an individual step, make the accepted path clear after a condition, and surface safety status beside the controls. The preview modal gives the user one last readable pass through the sequence before launch.
+## Built with
 
-## Loom walkthrough outline
+- HTML
+- CSS
+- Vanilla JavaScript
 
-1. Start with the whole workflow and point out the trigger and sequence steps.
-2. Select the connection request, edit its copy, then add a wait step.
-3. Open Preview and show the accepted path and timing.
-4. Close by noting the demo uses sample data and has no LinkedIn integration.
+The demo is a static frontend. Changes last only for the current page session; there is no backend or database.
+
+## Design
+
+The interface uses a warm neutral palette with muted sage accents. The canvas uses distinct nodes and paths to make the workflow easier to follow.
+
+## Demo limitations
+
+The workspace, metrics, leads, and messages are sample data. Sidebar links are visual placeholders; the demo focuses on the workflow builder screen. **Launch workflow** does not start outreach or contact anyone.
